@@ -1,0 +1,225 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  font-family: Alex;
+}
+.tasks{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #252f88;
+  margin-bottom: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  transition: all 0.2s;
+}
+.tasks:hover{
+  
+  box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.4);
+}
+.tasks .control{
+  width: 35%;
+  display: flex;       
+  align-items: center; 
+  justify-content: space-between; 
+}
+.tasks .control button{
+  margin-right: 5px;
+  background-color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  border: none;
+  transition: all 0.2s;
+}
+.tasks .control button:hover{
+  box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.4);
+  background-color: #c5c5c5;
+}
+.tasks .control button svg {
+  width: 20px;
+  height: 20px;
+}
+.tasks .control .delete{
+  color: #ae796e;
+  border: 3px solid #ae796e;
+}
+.tasks .control .edit{
+  color: #7c98b4;
+  border: 3px solid #7c98b4;
+}
+.tasks .control .downdone{
+  color: #3e7d06;
+  border: 3px solid #3e7d06;
+}
+.tasks.done .control .downdone{
+  color: white;
+  background-color: green;
+}
+.contenir{
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 480px;
+  max-height: 80vh;
+  overflow-y: auto;
+  color-scheme: auto;
+  color: white;
+}
+.contenir h1{
+  color: black;
+}
+.contenir .control-tasks{
+  margin-bottom: 10px;
+}
+.contenir .control-tasks button{
+  font-size: 10px;
+  background-color: transparent;
+  color: black;
+  margin-left: 5px;
+  border: none;
+  outline: none;
+}
+.contenir .control-tasks .activ{
+  border: 3px solid #ae796e;
+  color: #ae796e;
+}
+.contenir form{
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+.contenir form .input{
+  width: 80%;
+  margin-left: 10px;
+  height: 20px;
+  background-color: white;
+  outline: none;
+  border: none;
+  font-weight: bold;
+  font-size: 15px;
+}
+.contenir form button{
+  background-color: #99163d;
+  outline: none;
+  border: none;
+}
+.model,
+.delet-model{
+  background-color: #0808089e;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+     display: none; 
+}
+.model-editing,
+.delet-content{
+  position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    width: 500px;
+    height: 260px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.model-editing h2{
+  color: black;
+  text-align: right;
+}
+.model-editing .state{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.model-editing .state .MuiFormControl-root {
+  width: 100%;
+}
+.model-editing .sub{
+  position: absolute;
+    bottom: 10px;
+}
+.model-editing .sub button{
+  background-color: transparent;
+  color: red;
+  margin-right: 5px;
+}
+
+.delet-content{
+  width: 350px;
+  height: 165px;
+  padding: 10px;
+  color: black;
+}
+.delet-content .control{
+  position: absolute;
+  bottom: 5px;
+  
+}
+.delet-content .control button{
+  background-color: transparent;
+  color: red;
+  outline: none;
+  border: none;
+}
+.popap {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #2e7d32;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+
+  transition: 
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.popap.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.popap p{
+  color: white;
+}
+.show{
+  display: block;
+}
+@font-face{
+  font-family: Alex;
+  src: url(../public/fonts/Alexandria-Regular.ttf);
+  font-weight: normal;
+}
+@font-face{
+  font-family: Alex;
+  src: url(../public/fonts/Alexandria-Bold.ttf);
+  font-weight: bold;
+}
+@font-face{
+  font-family: Alex;
+  src: url(../public/fonts/Alexandria-Black.ttf);
+  font-weight: 900;
+}
+@font-face{
+  font-family: Alex;
+  src: url(../public/fonts/Alexandria-Light.ttf);
+  font-weight: 200;
+}
